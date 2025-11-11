@@ -5,8 +5,12 @@ import os
 
 APP = Flask(__name__)
 
-# Informações fixas da equipe
-xintegrantes = "Ana Navarro"  # coloque os nomes completos dos integrantes aqui
+# Informações da equipe
+xintegrantes = "Anna Bosquilia Navarro e Victor Augusto Esmaniotto"
+
+@APP.route("/")
+def xhome():
+    return "Servidor Flask ativo! Acesse /info ou /metricas."
 
 @APP.route("/info")
 def xinfo():
@@ -16,16 +20,17 @@ def xinfo():
 
 @APP.route("/metricas")
 def xmetricas():
-    # Obtém informações do sistema
+    # Coleta das informações do sistema
     xpid = os.getpid()
-    xcpu = psutil.cpu_percent()
+    xcpv = psutil.cpu_percent()
     xmemoria = psutil.virtual_memory().used / 1024 ** 2  # MB
     xso = platform.platform()
 
     return jsonify({
+        "nome": xintegrantes,
         "pid": xpid,
-        "uso_cpv": xcpu,
         "memoria_mb": round(xmemoria, 2),
+        "uso_cpv": xcpv,
         "sistema_operacional": xso
     })
 
